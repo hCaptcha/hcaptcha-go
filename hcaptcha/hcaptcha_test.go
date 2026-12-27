@@ -52,6 +52,7 @@ func TestVerifyRequestRetries(t *testing.T) {
 		{"client error", []int{400}, `{"success":true}`, 2, 1, true, false},
 		{"redirect", []int{307}, `{"success":true}`, 2, 1, true, false},
 		{"verification rejected", []int{200}, `{"success":false}`, 2, 1, false, false},
+		{"null response", []int{200}, `null`, 2, 1, true, false},
 		{"malformed response", []int{200}, `{`, 2, 1, true, false},
 		{"trailing response data", []int{200}, `{"success":true}{"success":false}`, 2, 1, true, false},
 	} {

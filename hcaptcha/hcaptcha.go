@@ -157,6 +157,9 @@ func (client *Client) call(ctx context.Context, endpoint string, form url.Values
 	if err := decoder.Decode(&result); err != nil {
 		return nil, false, fmt.Errorf("hcaptcha: decode siteverify response: %w", err)
 	}
+	if result == nil {
+		return nil, false, errors.New("hcaptcha: siteverify returned null")
+	}
 	if err := decoder.Decode(new(json.RawMessage)); err != io.EOF {
 		return nil, false, errors.New("hcaptcha: siteverify response has trailing data")
 	}
